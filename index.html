@@ -4,7 +4,8 @@
   Helix Drift Template
   https://templatemo.com/tm-630-helix-drift
 -->
-<html lang="pt-BR">
+<!-- <html lang="pt-BR"> -->
+  <html lang="pt-BR" class="dark" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -270,5 +271,35 @@
 })();
 </script>
 <script src="tema-responsivo.js"></script>
+<style>
+  /* 1. Esconde o botão Claro/Escuro */
+  button:has(.theme-icon),
+  .theme-toggle,
+  #theme-toggle,
+  [data-theme-toggle] {
+    display: none !important;
+  }
+
+  /* 2. Centraliza o botão WhatsApp abaixo da linha do container */
+  .footer-contact {
+    position: relative !important;
+    display: block !important;
+    margin-bottom: 84px !important;
+  }
+
+  .footer-whatsapp {
+    position: absolute !important;
+    top: calc(100% + 22px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+  }
+</style>
+
 </body>
+    
 </html>
