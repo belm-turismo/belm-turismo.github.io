@@ -21,6 +21,31 @@
   #transport {
     display: none !important;
   }
+
+    /* Ajuste das logos apenas no celular */
+  @media (max-width: 768px) {
+    /* 1. Logo do menu superior */
+    .bar .brand {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .bar .brand-logo {
+      height: 42px;        /* Aumente ou diminua esse valor conforme preferir */
+      width: auto;
+      max-width: 150px;    /* Evita que empurre o botão de tema e o menu */
+      object-fit: contain;
+    }
+
+    /* 2. Logo da janela de apresentação inicial */
+    .belm-intro-logo {
+      width: min(180px, 55vw);
+      height: auto;
+      max-height: 110px;
+      object-fit: contain;
+    }
+  }
 </style>
   
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("belm-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
