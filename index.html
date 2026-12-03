@@ -383,8 +383,13 @@
     width: max-content !important;
   }
 </style>
-<script>
+
+
+  <!-- aqui  -->
+
+  <script>
 (function() {
+  const linkWhatsApp = 'https://wa.me/5511978441745';
   const bookingForm = document.querySelector('.booking-form');
   if (!bookingForm) return;
 
@@ -421,7 +426,7 @@
     });
   }
 
-  // 3. Envia os dados da reserva para o WhatsApp ao clicar em "Solicitar reserva"
+  // 3. Redireciona para o WhatsApp com os dados preenchidos ao clicar em "Solicitar reserva"
   bookingForm.addEventListener('submit', function(e) {
     e.preventDefault();
     if (!bookingForm.reportValidity()) return;
@@ -436,7 +441,6 @@
     const pagEl = bookingForm.querySelector('input[name="pagamento"]:checked');
     const pagamento = pagEl ? pagEl.parentElement.textContent.trim() : 'Não informado';
 
-    // Formata as datas de AAAA-MM-DD para DD/MM/AAAA
     const formatarData = (d) => d ? d.split('-').reverse().join('/') : '';
 
     const msg = `Olá! Gostaria de solicitar uma reserva pela BELM Turismo.\n\n` +
@@ -449,11 +453,10 @@
                 `*Passageiros:* ${passageiros}\n` +
                 `*Forma de pagamento:* ${pagamento}`;
 
-    window.open('https://wa.me' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    window.open(linkWhatsApp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   });
 })();
 </script>
-
 
 </body>
     
