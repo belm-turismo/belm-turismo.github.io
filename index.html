@@ -221,28 +221,61 @@
 <label>Nome completo<input autocomplete="name" name="nome" pattern="[A-Za-zÀ-ÿ\s]{3,}" placeholder="Maria Rocha" required="" title="Digite somente letras e espacos" type="text"/></label>
 <label>E-mail<input autocomplete="email" name="email" placeholder="maria_rocha@hotmail.com" required="" type="email"/></label>
 
-<!-- <label>WhatsApp
+<label>WhatsApp
   <input 
-    type="tel" 
-    name="whatsapp" 
     autocomplete="tel" 
     inputmode="tel" 
     maxlength="16" 
+    name="whatsapp" 
     pattern="[\d\s\(\)\-\+]{10,16}" 
     placeholder="(11) 99999-9999" 
-    title="Digite seu WhatsApp com DDD (ex: 11999999999 ou (11) 99999-9999)" 
-    required 
+    required="" 
+    title="Digite seu WhatsApp com DDD" 
+    type="tel"
   />
-</label> -->
-  
-<!-- <label for="whatsapp">WhatsApp</label>
-<input type="tel" id="whatsapp" name="whatsapp" placeholder="11999999999" maxlength="11" inputmode="numeric" required /> -->
-  
-<label>WhatsApp<input autocomplete="tel" inputmode="numeric" maxlength="14" name="whatsapp" pattern="[0-9]{8,13}" placeholder="99999-9999" required="" title="Digite somente numeros, com DDD" type="tel"/></label>
+</label>
+
+<label>Destino
+  <select name="destino" required="">
+    <option value="">Selecione</option>
+    <option>Fernando de Noronha</option>
+    <option>Lencois Maranhenses</option>
+    <option>Fortaleza</option>
+    <option>Salvador</option>
+    <option>Porto de Galinhas</option>
+    <option>Paris</option>
+    <option>Canada</option>
+    <option>Orlando</option>
+    <option>Lisboa</option>
+  </select>
+</label>
+
+<div class="form-row">
+  <label>Data de ida
+    <input name="ida" required="" type="date"/>
+  </label>
+  <label>Data de volta
+    <input name="volta" required="" type="date"/>
+  </label>
+  <label>Passageiros
+    <input inputmode="numeric" min="1" name="passageiros" required="" type="number" value="1"/>
+  </label>
+</div>
+
+<fieldset>
+  <legend>Forma de pagamento</legend>
+  <label><input name="pagamento" required="" type="radio" value="pix"/> Pix</label>
+  <label><input name="pagamento" required="" type="radio" value="pagbank"/> Cartao de Crédito</label>
+  <!-- <label><input name="pagamento" required="" type="radio" value="ton"/> Cartao via Ton</label> -->
+</fieldset>
+
+<button type="submit">Solicitar reserva</button>
+
+<!-- <label>WhatsApp<input autocomplete="tel" inputmode="numeric" maxlength="14" name="whatsapp" pattern="[0-9]{8,13}" placeholder="99999-9999" required="" title="Digite somente numeros, com DDD" type="tel"/></label>
 <label>Destino<select name="destino" required=""><option value="">Selecione</option><option>Fernando de Noronha</option><option>Lencois Maranhenses</option><option>Fortaleza</option><option>Salvador</option><option>Porto de Galinhas</option><option>Paris</option><option>Canada</option><option>Orlando</option><option>Lisboa</option></select></label>
 <div class="form-row"><label>Data de ida<input name="ida" required="" type="date"/></label><label>Passageiros<input inputmode="numeric" min="1" name="passageiros" required="" type="number" value="1"/></label></div>
 <fieldset><legend>Forma de pagamento</legend><label><input name="pagamento" required="" type="radio" value="pix"/> Pix</label><label><input name="pagamento" type="radio" value="pagbank"/> Cartao via PagBank</label><label><input name="pagamento" type="radio" value="ton"/> Cartao via Ton</label></fieldset>
-<button type="submit">Solicitar reserva</button>
+<button type="submit">Solicitar reserva</button> -->
 
   <small>Apos o envio, a equipe confirma a tarifa e encaminha o checkout seguro ou as instrucoes do Pix.</small>
 </form>
