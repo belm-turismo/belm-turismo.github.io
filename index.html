@@ -383,6 +383,43 @@
     width: max-content !important;
   }
 </style>
+<script>
+(function() {
+  const oldInput = document.querySelector('.booking-form input[name="whatsapp"]');
+  if (!oldInput) return;
+
+  // Clona o campo para remover a máscara antiga que colocava o traço no lugar errado
+  const newInput = oldInput.cloneNode(true);
+  oldInput.parentNode.replaceChild(newInput, oldInput);
+
+  // Aplica a máscara brasileira correta: (11) 98034-4200
+  newInput.addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g, '').substring(0, 11);
+    if (v.length > 2) {
+      v = v.replace(/^(\d{2})(\d)/, '($1) $2');
+    }
+    if (v.length > 7) {
+      v = v.replace(/(\d{5})(\d{4})$/, '$1-$2');
+    }
+    e.target.value = v;
+  });
+
+  // Garante que a data de volta não seja menor que a data de ida
+  const ida = document.querySelector('.booking-form input[name="ida"]');
+  const volta = document.querySelector('.booking-form input[name="volta"]');
+  if (ida && volta) {
+    const hoje = new Date().toISOString().split('T')[0];
+    ida.min = hoje;
+    volta.min = hoje;
+    ida.addEventListener('change', function() {
+      volta.min = ida.value || hoje;
+      if (volta.value && volta.value < volta.min) {
+        volta.value = '';
+      }
+    });
+  }
+})();
+</script>
 
 </body>
     
