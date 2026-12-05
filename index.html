@@ -733,8 +733,35 @@
     window.open(linkWhatsApp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   });
 })();
-</script>
 
+// ocultar o controle flutuante 
+
+    
+<style id="hide-transport-force">
+  #transport,
+  .transport {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
+<script>
+(function() {
+  function hideTransport() {
+    var el = document.getElementById('transport');
+    if (el) {
+      el.hidden = true;
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
+    }
+  }
+  hideTransport();
+  window.addEventListener('load', hideTransport);
+  setTimeout(hideTransport, 500);
+})();
+</script>
+  
 </body>
     
 </html>
