@@ -18,6 +18,62 @@
 <link href="tema-responsivo.css" rel="stylesheet"/>
 
   <style>
+
+/* Corrige o vídeo acima das fotos e remove o buraco entre eles */
+  .stage-shell {
+    min-height: auto !important;
+    height: auto !important;
+    padding-bottom: 12px !important;
+  }
+
+  .hero-showcase {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .hero-showcase .mascot-side {
+    position: relative !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+
+  .hero-showcase .mascot-video-crop,
+  .hero-showcase .mascot-side video {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 320px !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+  }
+
+  .hero-showcase .carousel-column {
+    width: 100% !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .hero-showcase .stage {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+
+
+
+    
   #transport {
     display: none !important;
   }
